@@ -1,0 +1,35 @@
+[
+  {
+    "number": "12",
+    "name": "קשת 12",
+    "comment": "No fixed stream: mako's own player is opened unseen, and the stream it starts (with its ticket) is played.",
+    "page": "https://www.mako.co.il/player-embed-mako3/?vid=33ae8c620b8df810VgnVCM200000650a10acRCRD&cid=6c311f1cf23ff210VgnVCM2000002a0c10acRCRD&galleryCid=3d385dd2dd5d4110VgnVCM100000290c10acRCRD&showAds=false&isAutoplay=true&isLive=true&isHomePage=mako3&isMainTeaser=true&persistGalleryCid=3d385dd2dd5d4110VgnVCM100000290c10acRCRD"
+  },
+  {
+    "number": "13",
+    "name": "רשת 13",
+    "urls": ["https://d2xg1g9o5vns8m.cloudfront.net/out/v1/66d4ac8748ce4a9298b4e40e48d1ae2f/index.m3u8"]
+  },
+  {
+    "number": "14",
+    "name": "עכשיו 14",
+    "comment": "The same stream on several of the CDN's servers; the next is tried when one fails.",
+    "urls": [
+      "https://n-121-5.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8",
+      "https://n-121-6.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8",
+      "https://n-121-11.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8",
+      "https://n-121-1.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8",
+      "https://n-121-2.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8"
+    ]
+  },
+  {
+    "number": "99",
+    "name": "ערוץ הכנסת",
+    "urls": ["https://kneset.gostreaming.tv/p2-kneset/_definst_/myStream/playlist.m3u8"]
+  },
+  {
+    "number": "",
+    "name": "רשת 13 ריאליטי",
+    "urls": ["https://d2dffl3588mvfk.cloudfront.net/out/v1/d8e15050ca4148aab0ee387a5e2eb46b/index.m3u8"]
+  }
+]

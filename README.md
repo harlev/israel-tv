@@ -48,8 +48,21 @@ adb connect <tv-ip>:5555          # Developer options → Wireless debugging on 
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-It shows up in the TV's app list as **Israel TV**. To publish a signed release, see `release.sh` (the
-signing key is kept outside the repo).
+It shows up in the TV's app list as **Israel TV**.
+
+## Releasing a version
+
+Push a version tag; GitHub Actions builds, signs and publishes `IsraelTV.apk` as a release, and the
+download page picks it up:
+
+```sh
+git tag v1.1
+git push origin v1.1
+```
+
+The signing key is in the repo's Actions secrets (`SIGNING_KEYSTORE`, base64 of the keystore, and
+`SIGNING_PASSWORD`). Every release must be signed with the same key, or Android won't install it over
+the previous version.
 
 ## How it plays a channel
 

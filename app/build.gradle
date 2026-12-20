@@ -10,11 +10,12 @@ android {
         applicationId 'io.github.harlev.israeltv'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        // Set from the release tag by .github/workflows/release.yml (v1.2.3 -> 1.2.3, 10203).
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
+        versionName System.getenv('VERSION_NAME') ?: 'dev'
     }
 
-    // Release signing: the key lives outside the repo (see release.sh); without it, only debug builds.
+    // Release signing: in CI the key comes from the repo's secrets; without it, release builds are unsigned.
     signingConfigs {
         release {
             def store = System.getenv('SIGNING_KEYSTORE')

@@ -55,6 +55,23 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 האפליקציה מופיעה ברשימת האפליקציות בטלוויזיה בשם **Israel TV**.
 
+## פרסום גרסה
+
+דוחפים תגית גרסה; GitHub Actions בונה, חותמת ומפרסמת את `IsraelTV.apk` כגרסה (release), ודף ההורדה
+מקשר אליה אוטומטית:
+
+</div>
+
+```sh
+git tag v1.1
+git push origin v1.1
+```
+
+<div dir="rtl">
+
+מפתח החתימה שמור ב-secrets של הריפו (`SIGNING_KEYSTORE`, ה-keystore ב-base64, ו-`SIGNING_PASSWORD`).
+כל גרסה חייבת להיות חתומה באותו מפתח, אחרת Android לא תתקין אותה מעל הגרסה הקודמת.
+
 ## איך ערוץ מנוגן
 
 כל ערוץ ב-`channels.json` הוא אחד משני סוגים.

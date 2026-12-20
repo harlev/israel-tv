@@ -24,6 +24,9 @@ adding one is usually a few lines there (see [Adding a channel](#adding-a-channe
 - OK: the channel list (up / down, OK to watch)
 - BACK: closes the list, or exits
 
+On a phone or tablet: swipe up / down for the next / previous channel, tap for the channel list
+(tap a channel to watch it).
+
 It opens on the last channel watched. Other apps' sound (Spotify, ...) pauses while it plays.
 
 ## Install (no computer needed)

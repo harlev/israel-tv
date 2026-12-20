@@ -3,15 +3,21 @@ package io.github.harlev.israeltv;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.TypedValue;
+import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.CookieManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -56,6 +62,9 @@ import java.util.Map;
  *
  * Remote: up / down (and CH+ / CH-) change channel, digits pick one by number, OK shows the channel
  * list, BACK closes the list or exits.
+ *
+ * Touch (phones, tablets): swipe up / down for the next / previous channel, tap for the channel list
+ * (tap a channel to watch it, or outside the list to close it).
  */
 public class TvActivity extends Activity {
 
@@ -84,6 +93,7 @@ public class TvActivity extends Activity {
     private int tuneId;
     private String digits = "";
     private boolean stopped;
+    private GestureDetector gestures;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -112,23 +122,33 @@ public class TvActivity extends Activity {
         message.setPadding(dp(24), dp(16), dp(24), dp(16));
         message.setBackground(rounded(0xCC000000));
         message.setVisibility(View.GONE);
-        root.addView(message, new FrameLayout.LayoutParams(dp(700), -2, Gravity.CENTER));
+        message.setMaxWidth(dp(700));
+        FrameLayout.LayoutParams mp = new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER);
+        mp.setMargins(dp(16), 0, dp(16), 0);
+        root.addView(message, mp);
 
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(dp(16), dp(16), dp(16), dp(16));
         list.setBackground(rounded(0xE6101010));
         list.setVisibility(View.GONE);
-        for (Channel c : channels) {
+        for (int i = 0; i < channels.size(); i++) {
             TextView row = text(24);
-            row.setText(c.title());
+            row.setText(channels.get(i).title());
             row.setPadding(dp(20), dp(10), dp(20), dp(10));
+            int index = i;
+            row.setOnClickListener(v -> {
+                list.setVisibility(View.GONE);
+                if (index != current) tune(index);
+            });
             list.addView(row, new LinearLayout.LayoutParams(-1, -2));
         }
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(dp(360), -2, Gravity.CENTER_VERTICAL | Gravity.START);
         lp.setMargins(dp(40), 0, 0, 0);
         root.addView(list, lp);
         setContentView(root);
+        gestures = new GestureDetector(this, touch);
+        hideSystemBars();
 
         int last = getSharedPreferences("tv", MODE_PRIVATE).getInt("channel", 0);
         tune(Math.max(0, Math.min(last, channels.size() - 1)));
@@ -340,6 +360,39 @@ public class TvActivity extends Activity {
         return super.dispatchKeyEvent(e);
     }
 
+    // ---- touch ----
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent e) {
+        gestures.onTouchEvent(e);
+        return super.dispatchTouchEvent(e);
+    }
+
+    private final GestureDetector.SimpleOnGestureListener touch = new GestureDetector.SimpleOnGestureListener() {
+        @Override
+        public boolean onFling(MotionEvent start, MotionEvent end, float vx, float vy) {
+            if (start == null) return false;
+            float dy = end.getY() - start.getY(), dx = end.getX() - start.getX();
+            if (Math.abs(dy) < dp(60) || Math.abs(dy) < Math.abs(dx)) return false;
+            list.setVisibility(View.GONE);
+            tune(current + (dy < 0 ? 1 : -1)); // up: next channel, as down on the remote
+            return true;
+        }
+
+        @Override
+        public boolean onSingleTapConfirmed(MotionEvent e) {
+            if (list.getVisibility() != View.VISIBLE) {
+                selected = current;
+                showList();
+                return true;
+            }
+            Rect r = new Rect();
+            list.getGlobalVisibleRect(r);
+            if (!r.contains((int) e.getRawX(), (int) e.getRawY())) list.setVisibility(View.GONE);
+            return true;
+        }
+    };
+
     /** Digits typed within a moment of each other make a channel number. */
     private void digit(char d) {
         digits += d;
@@ -378,6 +431,28 @@ public class TvActivity extends Activity {
     }
 
     private final Runnable hideBadge = () -> badge.setVisibility(View.GONE);
+
+    /** Full screen on phones too: the bars come back with a swipe from the edge, then hide again. */
+    @SuppressWarnings("deprecation")
+    private void hideSystemBars() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c == null) return;
+            c.hide(WindowInsets.Type.systemBars());
+            c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) hideSystemBars();
+    }
 
     private void showMessage(String text) {
         message.setText(text);

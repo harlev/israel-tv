@@ -26,7 +26,19 @@ adding one is usually a few lines there (see [Adding a channel](#adding-a-channe
 
 It opens on the last channel watched. Other apps' sound (Spotify, ...) pauses while it plays.
 
-## Install
+## Install (no computer needed)
+
+1. On the TV, open the app store (Google Play) and install **Downloader** (by AFTVnews).
+2. Open Downloader, type `harlev.github.io/israel-tv` in its address bar, and press **Go**.
+3. Press **Download the app**. The first time, the TV asks you to allow Downloader to install apps:
+   allow it in Settings and go back.
+4. Press **Install**, then **Open**. **Israel TV** is now in the TV's app list.
+
+A new version installs the same way, over the old one. The app file is also on the
+[releases page](https://github.com/harlev/israel-tv/releases/latest) (`IsraelTV.apk`), for
+installing with adb or a file-sharing app.
+
+## Build from source
 
 You need JDK 17 and the Android SDK (`ANDROID_HOME`, or `sdk.dir` in `local.properties`).
 
@@ -36,7 +48,8 @@ adb connect <tv-ip>:5555          # Developer options → Wireless debugging on 
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-It shows up in the TV's app list as **Israel TV**.
+It shows up in the TV's app list as **Israel TV**. To publish a signed release, see `release.sh` (the
+signing key is kept outside the repo).
 
 ## How it plays a channel
 

@@ -14,6 +14,25 @@ android {
         versionName '1.0'
     }
 
+    // Release signing: the key lives outside the repo (see release.sh); without it, only debug builds.
+    signingConfigs {
+        release {
+            def store = System.getenv('SIGNING_KEYSTORE')
+            if (store) {
+                storeFile file(store)
+                storePassword System.getenv('SIGNING_PASSWORD')
+                keyAlias 'israeltv'
+                keyPassword System.getenv('SIGNING_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (System.getenv('SIGNING_KEYSTORE')) signingConfig signingConfigs.release
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Israel TV</title>
+<meta name="description" content="Israeli channels live on Android TV and Google TV: 12, 13, 14, Knesset.">
+<style>
+  :root { --bg: #0b1f4a; --card: #13306b; --text: #f2f5fb; --dim: #b8c4dc; --accent: #2f80ed; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 2.2em; margin: 0 0 4px; }
+  h2 { margin: 40px 0 8px; font-size: 1.3em; }
+  p.lead { color: var(--dim); margin: 0 0 24px; }
+  a { color: #8cc0ff; }
+  .download { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-size: 1.4em; font-weight: 600; padding: 16px 36px; border-radius: 12px; }
+  .download:focus, .download:hover { outline: 4px solid #fff; }
+  ol { padding-inline-start: 1.4em; }
+  li { margin: 6px 0; }
+  code, .url { background: var(--card); padding: 2px 8px; border-radius: 6px; direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, Menlo, monospace; }
+  .card { background: var(--card); border-radius: 12px; padding: 4px 20px 12px; margin-top: 16px; }
+  .en { direction: ltr; text-align: left; }
+  hr { border: 0; border-top: 1px solid #2a4680; margin: 48px 0; }
+  .lang { float: left; }
+</style>
+</head>
+<body>
+<main>
+  <a class="lang" href="#english">English</a>
+  <h1>Israel TV</h1>
+  <p class="lead">ערוצים ישראליים בשידור חי בטלוויזיה עם Android TV או Google TV (כמו Chromecast): 12, 13, 14, ערוץ הכנסת ורשת 13 ריאליטי.</p>
+
+  <a class="download" href="https://github.com/harlev/israel-tv/releases/latest/download/IsraelTV.apk">הורדת האפליקציה</a>
+
+  <h2>התקנה בטלוויזיה (בלי מחשב)</h2>
+  <div class="card">
+  <ol>
+    <li>בטלוויזיה, פותחים את חנות האפליקציות (Google Play) ומתקינים את האפליקציה <b>Downloader</b> (של AFTVnews).</li>
+    <li>פותחים את Downloader, ומאשרים לה גישה לקבצים אם היא מבקשת.</li>
+    <li>בשורת הכתובת כותבים <span class="url">harlev.github.io/israel-tv</span> ולוחצים <b>Go</b>.</li>
+    <li>בדף שנפתח (הדף הזה), לוחצים על <b>הורדת האפליקציה</b>.</li>
+    <li>בפעם הראשונה הטלוויזיה תגיד שאסור להתקין אפליקציות ממקור לא ידוע: נכנסים ל<b>הגדרות</b>, מאפשרים ל-Downloader להתקין אפליקציות, וחוזרים.</li>
+    <li>לוחצים <b>התקנה</b>, ואחר כך <b>פתיחה</b>. מעכשיו <b>Israel TV</b> מופיעה ברשימת האפליקציות.</li>
+  </ol>
+  </div>
+  <p>אחרי ההתקנה אפשר למחוק את קובץ ההתקנה כש-Downloader שואלת. גרסה חדשה מתקינים באותה דרך, והיא מחליפה את הקודמת.</p>
+
+  <h2>שלט</h2>
+  <ul>
+    <li>למעלה / למטה: הערוץ הבא / הקודם</li>
+    <li>ספרות: מעבר לערוץ לפי מספר (1 ואז 3 = ערוץ 13)</li>
+    <li>OK: רשימת הערוצים</li>
+    <li>חזרה: יציאה</li>
+  </ul>
+
+  <p>ערוץ 11 (כאן) לא כלול: כאן משדר רק לצופים בישראל. הקוד והסבר מלא ב-<a href="https://github.com/harlev/israel-tv">GitHub</a>.</p>
+
+  <hr>
+
+  <section class="en" dir="ltr" lang="en" id="english">
+    <h1>Israel TV</h1>
+    <p class="lead">Israeli channels live on an Android TV or Google TV (like a Chromecast): 12, 13, 14, the Knesset channel and Reshet 13 Reality.</p>
+
+    <a class="download" href="https://github.com/harlev/israel-tv/releases/latest/download/IsraelTV.apk">Download the app</a>
+
+    <h2>Install on the TV (no computer needed)</h2>
+    <div class="card">
+    <ol>
+      <li>On the TV, open the app store (Google Play) and install the <b>Downloader</b> app (by AFTVnews).</li>
+      <li>Open Downloader, and allow it access to files if it asks.</li>
+      <li>In the address bar, type <span class="url">harlev.github.io/israel-tv</span> and press <b>Go</b>.</li>
+      <li>On the page that opens (this page), press <b>Download the app</b>.</li>
+      <li>The first time, the TV says installing apps from unknown sources isn't allowed: open <b>Settings</b>, allow Downloader to install apps, and go back.</li>
+      <li>Press <b>Install</b>, then <b>Open</b>. <b>Israel TV</b> is now in the TV's app list.</li>
+    </ol>
+    </div>
+    <p>Afterwards you can delete the install file when Downloader asks. A new version installs the same way, over the old one.</p>
+
+    <h2>Remote</h2>
+    <ul>
+      <li>Up / down: next / previous channel</li>
+      <li>Digits: a channel by number (1 then 3 = channel 13)</li>
+      <li>OK: the channel list</li>
+      <li>Back: exit</li>
+    </ul>
+
+    <p>Channel 11 (Kan) isn't included: Kan streams only to viewers in Israel. Code and full details on <a href="https://github.com/harlev/israel-tv">GitHub</a>.</p>
+  </section>
+</main>
+</body>
+</html>

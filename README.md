@@ -1,5 +1,7 @@
 # Israel TV
 
+[עברית](README.he.md)
+
 A small Android TV app for watching Israeli channels live: a full-screen player you flip through with
 the remote. It plays the broadcasters' own free web streams. Made for a Chromecast with Google TV, it
 runs on any Android TV (Android 8+).
